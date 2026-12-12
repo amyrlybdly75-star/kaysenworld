@@ -1,122 +1,170 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KAYSEN WORLD</title>
+<meta name="theme-color" content="#070910">
+<title>Minecraft Modpacks | KAYSEN WORLD</title>
 <style>
+:root{--blue:#168cff;--red:#ed263c;--bg:#06070b;--panel:#0d111b;--muted:#aab2c2}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:#050608;color:white;font-family:Arial,sans-serif}
+body{min-height:100vh;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
 a{text-decoration:none;color:inherit}
-header{height:86px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#050608;border-bottom:2px solid #168cff}
-.logo{font:italic bold 25px Georgia;white-space:nowrap}
-.logo span{font-size:45px;color:#b8d8ff;text-shadow:0 0 15px #168cff;margin-right:12px}
-nav{display:flex;gap:28px}
-nav a{color:#bbb;font-size:15px}
-nav a:hover{color:#399cff}
-.right{display:flex;gap:12px;align-items:center}
-.search{width:190px;padding:12px 16px;border:1px solid #444;border-radius:30px;background:#08090d;color:white}
-.right button{background:#08090d;color:white;border:1px solid #555;border-radius:15px;padding:10px}
-.hero{min-height:455px;padding:90px 9%;position:relative;background:radial-gradient(ellipse at 0% 50%,#092c59,transparent 35%),radial-gradient(ellipse at 100% 50%,#57101d,transparent 35%),linear-gradient(110deg,#05070c,#111116 55%,#09080b);overflow:hidden}
-.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(130deg,transparent 0 100px,#ffffff08 102px 105px,transparent 108px 190px);pointer-events:none}
-.content{position:relative;z-index:1}
-.welcome{letter-spacing:12px;font-size:17px;color:#ddd}
-.welcome span{color:#ff5266}
-h1{font:italic bold clamp(48px,8vw,95px) Georgia;margin:15px 0;background:linear-gradient(white,#aebbd0,#568dcc);background-clip:text;color:transparent}
-.tagline{letter-spacing:9px;font-size:18px;margin:12px 0 25px}
-.hero p{color:#aaa;font-size:18px;line-height:1.6;margin-left:35px}
-.buttons{display:flex;gap:22px;margin:27px 0 0 30px;flex-wrap:wrap}
-.btn{min-width:210px;text-align:center;padding:13px 22px;border-radius:30px;border:2px solid #168cff;box-shadow:0 0 15px #168cff55;background:#080a10}
-.btn.red{border-color:#ed263c;box-shadow:0 0 15px #ed263c55}
-.categories{width:90%;margin:0 auto 35px;display:grid;grid-template-columns:1fr 1fr;gap:35px}
-.category{min-height:220px;padding:25px 35px;display:flex;align-items:center;gap:30px;background:linear-gradient(120deg,#080b12,#14151b,#08090d);border:2px solid #168cff;position:relative;overflow:hidden}
-.category.minecraft{border-color:#ed263c}
-.category-icon{font-size:95px;filter:drop-shadow(0 0 12px #168cff)}
-.minecraft .category-icon{filter:drop-shadow(0 0 12px #ed263c)}
-.category h2{font:italic bold 34px Georgia;margin-bottom:8px}
-.category p{color:#bbb;font-size:17px;line-height:1.5}
-.view{display:inline-block;margin-top:15px;padding:10px 28px;border:1px solid #168cff;border-radius:25px;font-size:14px}
-.minecraft .view{border-color:#ed263c}
-footer{height:65px;border-top:2px solid #168cff;display:flex;align-items:center;justify-content:center;letter-spacing:10px;color:#ccc}
-@media(max-width:900px){
-header{height:auto;min-height:75px;flex-wrap:wrap;justify-content:center;gap:15px;padding:15px}
-nav{gap:15px;flex-wrap:wrap;justify-content:center}
-.right{display:none}
-.categories{gap:15px}
-.category{padding:20px;gap:15px}
-.category h2{font-size:25px}
-.category-icon{font-size:65px}
-}
-@media(max-width:600px){
-.hero{padding:75px 7%;min-height:400px}
-.welcome{font-size:12px;letter-spacing:7px}
-h1{font-size:48px}
-.tagline{font-size:12px;letter-spacing:5px}
-.hero p{font-size:15px;margin-left:0}
-.buttons{margin-left:0}
-.btn{min-width:170px}
-.categories{grid-template-columns:1fr;width:92%}
-.category{min-height:190px}
-.category h2{font-size:25px}
-.category p{font-size:14px}
-.category-icon{font-size:65px}
+header{height:82px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #168cff66;background:#080a10;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.logo{font:italic bold 23px Georgia;white-space:nowrap}
+.logo span{font-size:39px;color:#c5e1ff;text-shadow:0 0 16px var(--blue);margin-right:10px;vertical-align:middle}
+nav{display:flex;align-items:center;gap:26px;color:#bbc3d2;font-size:14px}
+nav a:hover{color:#fff;text-shadow:0 0 12px var(--blue)}
+.back{border:1px solid #ffffff25;border-radius:22px;padding:10px 17px;font-size:13px;transition:.2s}
+.back:hover{border-color:var(--blue);box-shadow:0 0 15px #168cff44}
+.hero{position:relative;overflow:hidden;text-align:center;padding:85px 20px 68px;background:radial-gradient(ellipse at 12% 35%,#0b3970a8,transparent 36%),radial-gradient(ellipse at 88% 40%,#7013238c,transparent 35%),linear-gradient(120deg,#080b13,#10121b 55%,#09090e)}
+.hero:before{content:"";position:absolute;inset:0;opacity:.25;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:42px 42px}
+.hero-inner{position:relative;max-width:900px;margin:auto}
+.eyebrow{font-size:12px;letter-spacing:7px;color:#c6d9f3}
+.eyebrow span{color:#ff5266}
+h1{font:italic bold clamp(42px,8vw,78px) Georgia;margin:18px 0;background:linear-gradient(100deg,#fff 15%,#7dbdff 55%,#ff7b8b 90%);background-clip:text;color:transparent}
+.subtitle{color:#b5bdcc;font-size:16px;line-height:1.7;max-width:620px;margin:0 auto}
+.hero-line{width:115px;height:3px;margin:27px auto 0;background:linear-gradient(90deg,var(--blue),var(--red));border-radius:8px;box-shadow:0 0 15px #168cff88}
+main{width:min(1120px,90%);margin:0 auto;padding:42px 0 75px}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}
+.search-wrap{position:relative;flex:1;min-width:220px}
+.search-wrap:before{content:"⌕";position:absolute;left:16px;top:8px;font-size:24px;color:#8da5c4}
+input,select{width:100%;height:46px;background:#0d111b;color:#fff;border:1px solid #293447;border-radius:12px;padding:0 15px 0 43px;outline:none;font-size:14px}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #168cff20}
+select{width:175px;padding:0 13px;cursor:pointer}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 30px}
+.filter{border:1px solid #2b3445;background:#0c1019;color:#b9c3d3;padding:10px 17px;border-radius:22px;font-size:13px;cursor:pointer;transition:.2s}
+.filter:hover{border-color:var(--blue);color:#fff}
+.filter.active{background:linear-gradient(100deg,#0d4f91,#4b1525);border-color:#5b9fe9;color:#fff;box-shadow:0 0 16px #168cff30}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}
+.section-heading h2{font:bold 22px Georgia;letter-spacing:1px}
+.count{font-size:12px;color:#8e9aaf;border:1px solid #293447;border-radius:20px;padding:7px 12px}
+.empty{min-height:270px;border:1px solid #263348;border-radius:18px;background:radial-gradient(ellipse at 15% 50%,#0b2b4d55,transparent 45%),radial-gradient(ellipse at 90% 50%,#4c111c44,transparent 45%),#0a0e16;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 20px;position:relative;overflow:hidden}
+.empty:before{content:"";position:absolute;inset:0;border-radius:18px;padding:1px;background:linear-gradient(120deg,#168cff80,transparent 45%,#ed263c80);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}
+.empty-icon{font-size:48px;filter:drop-shadow(0 0 15px #168cff99);margin-bottom:15px}
+.empty h3{font:bold 22px Georgia;margin-bottom:10px}
+.empty p{max-width:470px;color:var(--muted);font-size:14px;line-height:1.7}
+.empty small{margin-top:17px;color:#7e91ad;font-size:11px;letter-spacing:1.5px}
+footer{border-top:1px solid #168cff55;padding:24px 15px;text-align:center;color:#8f9aab;font-size:11px;letter-spacing:6px}
+@media(max-width:700px){
+header{height:auto;min-height:75px;padding:13px 5%;flex-wrap:wrap;gap:12px}
+nav{order:3;width:100%;justify-content:center;gap:19px;font-size:12px}
+.logo{font-size:19px}
+.logo span{font-size:32px}
+.back{font-size:12px;padding:8px 13px}
+.hero{padding:68px 18px 55px}
+.subtitle{font-size:14px}
+main{width:92%;padding-top:30px}
+.toolbar{align-items:stretch}
+.search-wrap{flex-basis:100%}
+select{width:100%}
+.filters{gap:7px}
+.filter{padding:9px 13px;font-size:12px}
+.empty{min-height:245px}
 }
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo"><span>𝑲</span>KAYSEN WORLD</div>
+<a class="logo" href="index.html"><span>𝑲</span>KAYSEN WORLD</a>
 <nav>
-<a href="#home">⌂ Home</a>
-<a href="#manhwa">▤ Manhwa</a>
-<a href="#minecraft">⬡ Minecraft</a>
-<a href="#about">ⓘ About</a>
+<a href="index.html">⌂ Home</a>
+<a href="manhwa.html">▤ Manhwa</a>
+<a href="minecraft.html">⬡ Minecraft</a>
 </nav>
-<div class="right">
-<input class="search" type="search" placeholder="Search here...">
-<button>☼</button>
-<button>◎ EN⌄</button>
-</div>
+<a class="back" href="index.html">← Back to Home</a>
 </header>
 
-<main id="home">
-<div class="hero">
-<div class="content">
-<div class="welcome">WELCOME <span>TO</span></div>
-<h1>KAYSEN WORLD</h1>
-<div class="tagline">Your Ultimate Hub</div>
-<p>Read the best manhwa and download the best<br>Minecraft modpacks, all in one place.</p>
-<div class="buttons">
-<a href="#manhwa" class="btn">▣ &nbsp; Manhwa &nbsp; ›</a>
-<a href="#minecraft" class="btn red">⬡ &nbsp; Minecraft &nbsp; ›</a>
+<section class="hero">
+<div class="hero-inner">
+<div class="eyebrow">KAYSEN <span>WORLD</span> PRESENTS</div>
+<h1>MINECRAFT MODPACKS</h1>
+<p class="subtitle">Discover carefully selected modpacks and take your Minecraft adventure to the next level.</p>
+<div class="hero-line"></div>
 </div>
+</section>
+
+<main>
+<div class="toolbar">
+<div class="search-wrap">
+<input id="search" type="search" placeholder="Search modpacks..." aria-label="Search modpacks">
 </div>
+<select id="version" aria-label="Minecraft version">
+<option value="all">All Minecraft versions</option>
+<option value="1.21.8">1.21.8</option>
+<option value="1.21.4">1.21.4</option>
+<option value="1.21.1">1.21.1</option>
+<option value="1.20.1">1.20.1</option>
+<option value="1.19.2">1.19.2</option>
+</select>
 </div>
 
-<div class="categories">
-<div class="category" id="manhwa">
-<div class="category-icon">📖</div>
-<div>
-<h2>MANHWA</h2>
-<p>Read the best manhwa<br>with us!</p>
-<a href="#manhwa" class="view">View More &nbsp; ›</a>
-</div>
+<div class="filters">
+<button class="filter active" data-loader="All">All Modpacks</button>
+<button class="filter" data-loader="Fabric">Fabric</button>
+<button class="filter" data-loader="Forge">Forge</button>
+<button class="filter" data-loader="NeoForge">NeoForge</button>
+<button class="filter" data-loader="Quilt">Quilt</button>
 </div>
 
-<div class="category minecraft" id="minecraft">
-<div class="category-icon">🟩</div>
-<div>
-<h2>MINECRAFT<br>MODPACKS</h2>
-<p>Download the best modpacks!</p>
-<a href="#minecraft" class="view">View More &nbsp; ›</a>
+<div class="section-heading">
+<h2>EXPLORE MODPACKS</h2>
+<span class="count" id="count">0 MODPACKS</span>
 </div>
-</div>
-</div>
+
+<section class="empty" id="empty">
+<div class="empty-icon">⛏️</div>
+<h3>Something awesome is coming</h3>
+<p>There are no modpacks published here yet. New KAYSEN WORLD modpacks will appear in this space soon.</p>
+<small>YOUR NEXT ADVENTURE STARTS HERE</small>
+</section>
 </main>
 
-<footer id="about">K A Y S E N &nbsp; W O R L D</footer>
+<footer>K A Y S E N &nbsp; W O R L D</footer>
+
+<script>
+const modpacks = [];
+
+const search = document.getElementById('search');
+const version = document.getElementById('version');
+const count = document.getElementById('count');
+const empty = document.getElementById('empty');
+
+let selectedLoader = 'All';
+
+function render(){
+const term = search.value.trim().toLowerCase();
+
+const found = modpacks.filter(item =>
+(selectedLoader === 'All' || item.loader === selectedLoader) &&
+(version.value === 'all' || item.version === version.value) &&
+(item.name.toLowerCase().includes(term) ||
+item.description.toLowerCase().includes(term))
+);
+
+count.textContent = found.length +
+(found.length === 1 ? ' MODPACK' : ' MODPACKS');
+
+empty.hidden = found.length > 0;
+}
+
+document.querySelectorAll('.filter').forEach(button => {
+button.addEventListener('click',()=>{
+document.querySelector('.filter.active').classList.remove('active');
+button.classList.add('active');
+selectedLoader = button.dataset.loader;
+render();
+});
+});
+
+search.addEventListener('input',render);
+version.addEventListener('change',render);
+
+render();
+</script>
 
 </body>
 </html>
